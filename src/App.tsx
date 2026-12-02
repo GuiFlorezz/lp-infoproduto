@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import heroArt from '../imgs/Busto Dourado da Força Perdida.png'
 import ebook1 from '../imgs/O Despertar Fora do Automático.png'
 import ebook2 from '../imgs/Rotina de Sucesso nas Montanhas.png'
@@ -11,15 +11,24 @@ import bonus1 from '../imgs/Guia Financeiro_ Vida Próspera.png'
 import bonus2 from '../imgs/Guia de Estilo_ Aparência Imbatível.png'
 import bonus3 from '../imgs/bonus-confianca.png'
 import bonus4 from '../imgs/Guia para um Instagram Atraente.png'
+import firstTestimonial from '../imgs/Depoimento Inspirador em Chat Dourado.png'
+import secondTestimonial from '../imgs/Depoimento Premium em Chat Dourado.png'
+import thirdTestimonial from '../imgs/Depoimento de Transformação e Propósito.png'
+import fourthTestimonial from '../imgs/Depoimento de Transformação e Foco.png'
+import fifthTestimonial from '../imgs/Depoimento Dourado sobre O Despertar.png'
+import pricingBackground from '../imgs/download (23).jpg'
 
-const socialProofSlides = ['01', '02', '03']
-
+const testimonials = [
+  firstTestimonial,
+  secondTestimonial,
+  thirdTestimonial,
+  fourthTestimonial,
+  fifthTestimonial,
+]
 function App() {
   const messages = Array.from({ length: 8 })
   const [isCarouselPaused, setIsCarouselPaused] = useState(false)
-  const [isSocialCarouselPaused, setIsSocialCarouselPaused] = useState(false)
   const resumeTimer = useRef<number | null>(null)
-  const socialResumeTimer = useRef<number | null>(null)
 
   const benefits = [
     {
@@ -83,7 +92,6 @@ function App() {
   useEffect(() => {
     return () => {
       if (resumeTimer.current !== null) window.clearTimeout(resumeTimer.current)
-      if (socialResumeTimer.current !== null) window.clearTimeout(socialResumeTimer.current)
     }
   }, [])
 
@@ -93,15 +101,6 @@ function App() {
     resumeTimer.current = window.setTimeout(() => {
       setIsCarouselPaused(false)
       resumeTimer.current = null
-    }, 5000)
-  }
-
-  function pauseSocialCarouselBriefly() {
-    if (socialResumeTimer.current !== null) window.clearTimeout(socialResumeTimer.current)
-    setIsSocialCarouselPaused(true)
-    socialResumeTimer.current = window.setTimeout(() => {
-      setIsSocialCarouselPaused(false)
-      socialResumeTimer.current = null
     }, 5000)
   }
 
@@ -137,8 +136,8 @@ function App() {
             <span className="hero-note-mark" aria-hidden="true">✳</span>
             <p>Uma jornada de dentro para fora.<em>Começa em você.</em></p>
           </div>
-          <a className="hero-cta" href="#vsl">
-            Conheça a jornada <span aria-hidden="true">↗</span>
+          <a className="hero-cta" href="#oferta">
+            Quero despertar <span aria-hidden="true">↗</span>
           </a>
 
           <p className="hero-caption">Um passo de cada vez.<br />Uma nova forma de se enxergar.</p>
@@ -150,17 +149,22 @@ function App() {
 
         <section className="vsl" id="vsl" aria-labelledby="vsl-title">
           <div className="vsl-heading">
-            <p className="vsl-kicker">Uma prova real</p>
-            <h2 id="vsl-title">E se o seu próximo passo começasse por dentro?</h2>
+            <p className="vsl-kicker">Talvez você se reconheça</p>
+            <h2 id="vsl-title">Quando tudo parece acontecer <em>no automático.</em></h2>
           </div>
-
-          <div className="vsl-frame" aria-label="Espaço reservado para o vídeo de apresentação">
-            <div className="vsl-placeholder">
-              <span className="vsl-play" aria-hidden="true">▶</span>
-              <p>Seu vídeo de apresentação entra aqui</p>
-            </div>
-            <span className="vsl-label">VSL <span>•</span> Apresentação</span>
+          <div className="vsl-content">
+            <p>
+              Os dias passam, as contas apertam e fica difícil encontrar energia para cuidar dos planos,
+              da confiança e de outras áreas importantes da vida. Às vezes, a rotina parece se repetir
+              sem que você consiga enxergar por onde começar.
+            </p>
+            <p>
+              O <strong>Despertar</strong> reúne guias práticos de desenvolvimento pessoal para ajudar você
+              a refletir sobre seus hábitos, organizar prioridades e dar passos possíveis no seu ritmo.
+              Um ponto de partida para buscar mais clareza, confiança e direção.
+            </p>
           </div>
+          <p className="section-scroll-hint">Role para explorar <span aria-hidden="true">↓</span></p>
         </section>
 
         <section className="benefits" id="beneficios" aria-labelledby="benefits-title">
@@ -182,6 +186,7 @@ function App() {
               </article>
             ))}
           </div>
+          <p className="section-scroll-hint">Role para explorar <span aria-hidden="true">↓</span></p>
         </section>
 
         <section className="product-offer" id="conteudo" aria-labelledby="product-offer-title">
@@ -222,6 +227,7 @@ function App() {
               ))}
             </div>
           </div>
+          <p className="section-scroll-hint">Role para explorar <span aria-hidden="true">↓</span></p>
         </section>
 
         <section className="bonuses" id="bonus" aria-labelledby="bonuses-title">
@@ -236,6 +242,7 @@ function App() {
               </article>
             ))}
           </div>
+          <p className="section-scroll-hint">Role para explorar <span aria-hidden="true">↓</span></p>
         </section>
 
         <section className="recovery" aria-labelledby="recovery-title">
@@ -274,6 +281,7 @@ function App() {
             </div>
           </div>
           <p className="recovery-note">Mudanças consistentes começam com um primeiro passo.</p>
+          <p className="section-scroll-hint">Role para explorar <span aria-hidden="true">↓</span></p>
         </section>
 
         <section className="social-proof" aria-labelledby="social-proof-title">
@@ -282,43 +290,32 @@ function App() {
             <h2 id="social-proof-title">Histórias de quem escolheu <em>começar.</em></h2>
             <p>Conversas reais de pessoas que deram o primeiro passo com o Despertar.</p>
           </div>
-
-          <div
-            className={`offer-carousel social-carousel${isSocialCarouselPaused ? ' is-paused' : ''}`}
-            role="button"
-            tabIndex={0}
-            aria-roledescription="carrossel"
-            aria-label="Carrossel de conversas de clientes. Clique para pausar por alguns segundos."
-            aria-pressed={isSocialCarouselPaused}
-            onClick={pauseSocialCarouselBriefly}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault()
-                pauseSocialCarouselBriefly()
-              }
-            }}
-          >
-            <div className="offer-carousel-track social-carousel-track">
+          <div className="social-carousel" aria-label="Carrossel de depoimentos">
+            <div className="social-carousel-track" aria-hidden="true">
               {[0, 1].map((copy) => (
-                <div className="offer-carousel-set social-carousel-set" key={copy} aria-hidden={copy === 1}>
-                  {socialProofSlides.map((slide) => (
-                    <article className="social-slide" key={`${copy}-${slide}`}>
-                      <div className="social-placeholder">
-                        <svg viewBox="0 0 48 48" aria-hidden="true">
-                          <path d="M8 11.5A5.5 5.5 0 0 1 13.5 6h21a5.5 5.5 0 0 1 5.5 5.5v15a5.5 5.5 0 0 1-5.5 5.5H21l-9 8v-8.6a5.5 5.5 0 0 1-4-5.3v-14.6Z" />
-                          <path d="M16 17h16M16 23h11" />
-                        </svg>
-                        <p>Imagem de conversa real<br />será adicionada aqui</p>
-                      </div>
-                    </article>
+                <div className="social-carousel-set" key={copy}>
+                  {testimonials.map((testimonial, index) => (
+                    <div className="social-frame" key={testimonial}>
+                      <img
+                        src={testimonial}
+                        alt={`Depoimento ${index + 1} de cliente sobre o material Despertar`}
+                        loading="lazy"
+                      />
+                    </div>
                   ))}
                 </div>
               ))}
             </div>
           </div>
+          <p className="section-scroll-hint">Role para explorar <span aria-hidden="true">↓</span></p>
         </section>
 
-        <section className="pricing" id="oferta" aria-labelledby="pricing-title">
+        <section
+          className="pricing"
+          id="oferta"
+          aria-labelledby="pricing-title"
+          style={{ '--pricing-background-image': `url("${pricingBackground}")` } as CSSProperties}
+        >
           <div className="pricing-content">
             <p className="pricing-kicker">Condição especial</p>
             <h2 id="pricing-title">Sua jornada pode começar <em>hoje.</em></h2>
@@ -328,10 +325,11 @@ function App() {
               <p className="price-current"><span>R$</span> 35<span className="price-cents">,00</span></p>
               <p className="price-limited">Aproveite essa oferta por tempo limitado!</p>
               <a className="pricing-cta" href="https://pay.kiwify.com.br/hPxzinR">
-                Quero começar agora <span aria-hidden="true">↗</span>
+                Quero despertar <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
+          <p className="section-scroll-hint">Role para explorar <span aria-hidden="true">↓</span></p>
         </section>
 
         <section className="faq" id="faq" aria-labelledby="faq-title">
@@ -351,7 +349,7 @@ function App() {
             </details>
             <details className="faq-item">
               <summary>Como faço para comprar?</summary>
-              <p>Clique em “Quero começar agora” para ir ao checkout da Kiwify e concluir a compra.</p>
+              <p>Clique em “Quero despertar” para ir ao checkout da Kiwify e concluir a compra.</p>
             </details>
             <details className="faq-item">
               <summary>Preciso consumir todo o conteúdo de uma vez?</summary>
@@ -424,3 +422,4 @@ function App() {
 }
 
 export default App
+
