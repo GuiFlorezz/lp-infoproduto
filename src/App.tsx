@@ -92,8 +92,31 @@ function App() {
   ]
 
   useEffect(() => {
+    let revealObserver: IntersectionObserver | null = null
+    const revealItems = document.querySelectorAll<HTMLElement>('.scroll-reveal')
+
+    if (
+      revealItems.length > 0 &&
+      'IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      document.documentElement.classList.add('has-scroll-reveal')
+      revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+            observer.unobserve(entry.target)
+          }
+        })
+      }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' })
+
+      revealItems.forEach((item) => revealObserver?.observe(item))
+    }
+
     return () => {
       if (resumeTimer.current !== null) window.clearTimeout(resumeTimer.current)
+      revealObserver?.disconnect()
+      document.documentElement.classList.remove('has-scroll-reveal')
     }
   }, [])
 
@@ -155,11 +178,11 @@ function App() {
           aria-labelledby="vsl-title"
           style={{ '--vsl-background-image': `url("${vslBackground}")` } as CSSProperties}
         >
-          <div className="vsl-heading">
+          <div className="vsl-heading scroll-reveal">
             <p className="vsl-kicker">Talvez você se reconheça</p>
             <h2 id="vsl-title">Quando tudo parece acontecer <em>no automático.</em></h2>
           </div>
-          <div className="vsl-content">
+          <div className="vsl-content scroll-reveal">
             <p>
               Os dias passam, as contas apertam e fica difícil encontrar energia para cuidar dos planos,
               da confiança e de outras áreas importantes da vida. Às vezes, a rotina parece se repetir
@@ -171,11 +194,11 @@ function App() {
               Um ponto de partida para buscar mais clareza, confiança e direção.
             </p>
           </div>
-          <p className="section-scroll-hint">Role para explorar <span aria-hidden="true">↓</span></p>
+          <p className="section-scroll-hint scroll-reveal">Role para explorar <span aria-hidden="true">↓</span></p>
         </section>
 
         <section className="benefits" id="beneficios" aria-labelledby="benefits-title">
-          <div className="benefits-heading">
+          <div className="benefits-heading scroll-reveal">
             <p className="benefits-kicker">A experiência Despertar</p>
             <h2 id="benefits-title">O que começa a mudar <em>em você.</em></h2>
             <p className="benefits-intro">
@@ -185,7 +208,7 @@ function App() {
 
           <div className="benefit-grid">
             {benefits.map((benefit) => (
-              <article className="benefit-card" key={benefit.title}>
+              <article className="benefit-card scroll-reveal" key={benefit.title}>
                 <span className="benefit-icon">{benefit.icon}</span>
                 <span className="benefit-rule" aria-hidden="true" />
                 <h3>{benefit.title}</h3>
@@ -193,7 +216,7 @@ function App() {
               </article>
             ))}
           </div>
-          <p className="section-scroll-hint">Role para explorar <span aria-hidden="true">↓</span></p>
+          <p className="section-scroll-hint scroll-reveal">Role para explorar <span aria-hidden="true">↓</span></p>
         </section>
 
         <section
@@ -202,14 +225,14 @@ function App() {
           aria-labelledby="product-offer-title"
           style={{ '--product-background-image': `url("${productBackground}")` } as CSSProperties}
         >
-          <div className="product-offer-heading">
+          <div className="product-offer-heading scroll-reveal">
             <p className="product-offer-kicker">O que o produto oferece</p>
             <h2 id="product-offer-title">Uma jornada completa para <em>despertar.</em></h2>
             <p>Conteúdos para acompanhar você em cada etapa da sua transformação.</p>
           </div>
 
           <div
-            className={`offer-carousel${isCarouselPaused ? ' is-paused' : ''}`}
+            className={`offer-carousel scroll-reveal${isCarouselPaused ? ' is-paused' : ''}`}
             role="button"
             tabIndex={0}
             aria-label="Clique para pausar o carrossel por alguns segundos"
@@ -239,28 +262,28 @@ function App() {
               ))}
             </div>
           </div>
-          <p className="section-scroll-hint">Role para explorar <span aria-hidden="true">↓</span></p>
+          <p className="section-scroll-hint scroll-reveal">Role para explorar <span aria-hidden="true">↓</span></p>
         </section>
 
         <section className="bonuses" id="bonus" aria-labelledby="bonuses-title">
-          <div className="bonuses-heading">
+          <div className="bonuses-heading scroll-reveal">
             <p className="bonuses-kicker">Conteúdos extras incluídos</p>
             <h2 id="bonuses-title">Leve <em>4 bônus</em></h2>
           </div>
           <div className="bonus-grid">
             {bonusImages.map((image) => (
-              <article className="bonus-item" key={image.src}>
+              <article className="bonus-item scroll-reveal" key={image.src}>
                 <img src={image.src} alt={image.alt} loading="lazy" />
               </article>
             ))}
           </div>
-          <p className="section-scroll-hint">Role para explorar <span aria-hidden="true">↓</span></p>
+          <p className="section-scroll-hint scroll-reveal">Role para explorar <span aria-hidden="true">↓</span></p>
         </section>
 
         <section className="recovery" aria-labelledby="recovery-title">
-          <p className="recovery-kicker">Para quem precisa de um novo começo</p>
+          <p className="recovery-kicker scroll-reveal">Para quem precisa de um novo começo</p>
           <div className="recovery-layout">
-            <div className="recovery-copy">
+            <div className="recovery-copy scroll-reveal">
               <h2 id="recovery-title">Se hoje você se sente <em>sem rumo...</em></h2>
               <p>
                 Você não precisa resolver tudo de uma vez. Um primeiro passo consciente já pode
@@ -268,7 +291,7 @@ function App() {
               </p>
             </div>
 
-            <div className="recovery-cards">
+            <div className="recovery-cards scroll-reveal">
               <article className="recovery-card">
                 <span>01</span>
                 <div>
@@ -292,17 +315,17 @@ function App() {
               </article>
             </div>
           </div>
-          <p className="recovery-note">Mudanças consistentes começam com um primeiro passo.</p>
-          <p className="section-scroll-hint">Role para explorar <span aria-hidden="true">↓</span></p>
+          <p className="recovery-note scroll-reveal">Mudanças consistentes começam com um primeiro passo.</p>
+          <p className="section-scroll-hint scroll-reveal">Role para explorar <span aria-hidden="true">↓</span></p>
         </section>
 
         <section className="social-proof" aria-labelledby="social-proof-title">
-          <div className="social-proof-heading">
+          <div className="social-proof-heading scroll-reveal">
             <p className="social-proof-kicker">Prova social</p>
             <h2 id="social-proof-title">Histórias de quem escolheu <em>começar.</em></h2>
             <p>Conversas reais de pessoas que deram o primeiro passo com o Despertar.</p>
           </div>
-          <div className="social-carousel" aria-label="Carrossel de depoimentos">
+          <div className="social-carousel scroll-reveal" aria-label="Carrossel de depoimentos">
             <div className="social-carousel-track" aria-hidden="true">
               {[0, 1].map((copy) => (
                 <div className="social-carousel-set" key={copy}>
@@ -319,7 +342,7 @@ function App() {
               ))}
             </div>
           </div>
-          <p className="section-scroll-hint">Role para explorar <span aria-hidden="true">↓</span></p>
+          <p className="section-scroll-hint scroll-reveal">Role para explorar <span aria-hidden="true">↓</span></p>
         </section>
 
         <section
@@ -328,7 +351,7 @@ function App() {
           aria-labelledby="pricing-title"
           style={{ '--pricing-background-image': `url("${pricingBackground}")` } as CSSProperties}
         >
-          <div className="pricing-content">
+          <div className="pricing-content scroll-reveal">
             <p className="pricing-kicker">Condição especial</p>
             <h2 id="pricing-title">Sua jornada pode começar <em>hoje.</em></h2>
             <div className="pricing-card">
@@ -341,16 +364,16 @@ function App() {
               </a>
             </div>
           </div>
-          <p className="section-scroll-hint">Role para explorar <span aria-hidden="true">↓</span></p>
+          <p className="section-scroll-hint scroll-reveal">Role para explorar <span aria-hidden="true">↓</span></p>
         </section>
 
         <section className="faq" id="faq" aria-labelledby="faq-title">
-          <div className="faq-heading">
+          <div className="faq-heading scroll-reveal">
             <p className="faq-kicker">Perguntas frequentes</p>
             <h2 id="faq-title">Dúvidas antes de <em>começar?</em></h2>
           </div>
 
-          <div className="faq-list">
+          <div className="faq-list scroll-reveal">
             <details className="faq-item">
               <summary>O que é o Despertar?</summary>
               <p>Uma coleção digital de guias sobre desenvolvimento pessoal, hábitos, confiança, finanças, estilo e espiritualidade.</p>

@@ -21,6 +21,23 @@ body {
 
 a { color: inherit; }
 
+html.has-scroll-reveal .scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 650ms ease, transform 650ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+html.has-scroll-reveal .scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.benefit-card.scroll-reveal:nth-child(2),
+.bonus-item.scroll-reveal:nth-child(2) { transition-delay: 80ms; }
+.benefit-card.scroll-reveal:nth-child(3),
+.bonus-item.scroll-reveal:nth-child(3) { transition-delay: 160ms; }
+.benefit-card.scroll-reveal:nth-child(4) { transition-delay: 240ms; }
+
 .section-scroll-hint {
   display: flex;
   align-items: center;
@@ -1335,6 +1352,12 @@ a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  html.has-scroll-reveal .scroll-reveal,
+  html.has-scroll-reveal .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
   .offer-track { animation: none; }
   .offer-carousel-track { animation: none; }
   .social-carousel-track { animation: none; }
