@@ -1,21 +1,22 @@
 ﻿import { type CSSProperties, useEffect, useRef, useState } from 'react'
-import heroArt from '../imgs/Busto Dourado da Força Perdida.png'
-import ebook1 from '../imgs/O Despertar Fora do Automático.png'
-import ebook2 from '../imgs/Rotina de Sucesso nas Montanhas.png'
-import ebook3 from '../imgs/Olhares Sob a Lei da Atração.png'
-import ebook4 from '../imgs/Guia Shape_ Esculpindo um Corpo Forte.png'
-import ebook5 from '../imgs/Guerreiro Estoico_ Autocontrole e Autodisciplina (1).png'
-import ebook6 from '../imgs/Porquinho-Poupador_ Mil Reais em 7 Dias.png'
-import ebook7 from '../imgs/Guia Prático_ Crescimento Espiritual.png'
-import bonus1 from '../imgs/Guia Financeiro_ Vida Próspera.png'
-import bonus2 from '../imgs/Guia de Estilo_ Aparência Imbatível.png'
-import bonus3 from '../imgs/bonus-confianca.png'
-import bonus4 from '../imgs/Guia para um Instagram Atraente.png'
-import firstTestimonial from '../imgs/Depoimento Inspirador em Chat Dourado.png'
-import secondTestimonial from '../imgs/Depoimento Premium em Chat Dourado.png'
-import thirdTestimonial from '../imgs/Depoimento de Transformação e Propósito.png'
-import fourthTestimonial from '../imgs/Depoimento de Transformação e Foco.png'
-import fifthTestimonial from '../imgs/Depoimento Dourado sobre O Despertar.png'
+import heroArt from '../imgs/optimized/hero-desktop.jpg'
+import mobileHeroArt from '../imgs/optimized/hero-mobile.jpg'
+import ebook1 from '../imgs/optimized/book-1.jpg'
+import ebook2 from '../imgs/optimized/book-2.jpg'
+import ebook3 from '../imgs/optimized/book-3.jpg'
+import ebook4 from '../imgs/optimized/book-4.jpg'
+import ebook5 from '../imgs/optimized/book-5.jpg'
+import ebook6 from '../imgs/optimized/book-6.jpg'
+import ebook7 from '../imgs/optimized/book-7.jpg'
+import bonus1 from '../imgs/optimized/bonus-1.jpg'
+import bonus2 from '../imgs/optimized/bonus-2.jpg'
+import bonus3 from '../imgs/optimized/bonus-3.jpg'
+import bonus4 from '../imgs/optimized/bonus-4.jpg'
+import firstTestimonial from '../imgs/optimized/testimonial-1.jpg'
+import secondTestimonial from '../imgs/optimized/testimonial-2.jpg'
+import thirdTestimonial from '../imgs/optimized/testimonial-3.jpg'
+import fourthTestimonial from '../imgs/optimized/testimonial-4.jpg'
+import fifthTestimonial from '../imgs/optimized/testimonial-5.jpg'
 import pricingBackground from '../imgs/download (23).jpg'
 import vslBackground from '../imgs/focus.jpeg'
 import productBackground from '../imgs/download (26).jpeg'
@@ -147,12 +148,10 @@ function App() {
 
       <main>
         <section className="hero" id="topo" aria-labelledby="hero-title">
-          <img
-            className="hero-art"
-            src={heroArt}
-            alt=""
-            aria-hidden="true"
-          />
+          <picture className="hero-art" aria-hidden="true">
+            <source media="(max-width: 760px)" srcSet={mobileHeroArt} />
+            <img src={heroArt} alt="" fetchPriority="high" decoding="async" />
+          </picture>
           <div className="hero-shade" aria-hidden="true" />
           <h1 className="sr-only" id="hero-title">Desperte sua força</h1>
 
@@ -255,6 +254,7 @@ function App() {
                         src={image.src}
                         alt={image.alt}
                         loading="lazy"
+                        decoding="async"
                       />
                     </article>
                   ))}
@@ -273,7 +273,7 @@ function App() {
           <div className="bonus-grid">
             {bonusImages.map((image) => (
               <article className="bonus-item scroll-reveal" key={image.src}>
-                <img src={image.src} alt={image.alt} loading="lazy" />
+                <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
               </article>
             ))}
           </div>
@@ -335,6 +335,7 @@ function App() {
                         src={testimonial}
                         alt={`Depoimento ${index + 1} de cliente sobre o material Despertar`}
                         loading="lazy"
+                        decoding="async"
                       />
                     </div>
                   ))}
