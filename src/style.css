@@ -342,7 +342,7 @@ a { color: inherit; }
   padding: clamp(5rem, 10vw, 9rem) clamp(1.5rem, 6vw, 6rem);
   background:
     linear-gradient(180deg, rgba(8, 8, 7, 0.78) 0%, rgba(8, 8, 7, 0.87) 54%, rgba(8, 8, 7, 0.94) 100%),
-    url("/imgs/focus.jpeg") center 42% / cover no-repeat;
+    var(--vsl-background-image) center 42% / cover no-repeat;
   border-top: 1px solid #d5c48f;
   text-align: center;
 }
@@ -522,7 +522,7 @@ a { color: inherit; }
   border-top: 1px solid rgba(205, 174, 92, 0.22);
   background:
     linear-gradient(180deg, rgba(8, 8, 7, 0.93) 0%, rgba(8, 8, 7, 0.97) 100%),
-    url("../imgs/download (26).jpeg") center 48% / cover no-repeat;
+    var(--product-background-image) center 48% / cover no-repeat;
   color: #f2eee5;
 }
 

@@ -17,6 +17,8 @@ import thirdTestimonial from '../imgs/Depoimento de Transformação e Propósito
 import fourthTestimonial from '../imgs/Depoimento de Transformação e Foco.png'
 import fifthTestimonial from '../imgs/Depoimento Dourado sobre O Despertar.png'
 import pricingBackground from '../imgs/download (23).jpg'
+import vslBackground from '../imgs/focus.jpeg'
+import productBackground from '../imgs/download (26).jpeg'
 
 const testimonials = [
   firstTestimonial,
@@ -147,7 +149,12 @@ function App() {
           </a>
         </section>
 
-        <section className="vsl" id="vsl" aria-labelledby="vsl-title">
+        <section
+          className="vsl"
+          id="vsl"
+          aria-labelledby="vsl-title"
+          style={{ '--vsl-background-image': `url("${vslBackground}")` } as CSSProperties}
+        >
           <div className="vsl-heading">
             <p className="vsl-kicker">Talvez você se reconheça</p>
             <h2 id="vsl-title">Quando tudo parece acontecer <em>no automático.</em></h2>
@@ -189,7 +196,12 @@ function App() {
           <p className="section-scroll-hint">Role para explorar <span aria-hidden="true">↓</span></p>
         </section>
 
-        <section className="product-offer" id="conteudo" aria-labelledby="product-offer-title">
+        <section
+          className="product-offer"
+          id="conteudo"
+          aria-labelledby="product-offer-title"
+          style={{ '--product-background-image': `url("${productBackground}")` } as CSSProperties}
+        >
           <div className="product-offer-heading">
             <p className="product-offer-kicker">O que o produto oferece</p>
             <h2 id="product-offer-title">Uma jornada completa para <em>despertar.</em></h2>
